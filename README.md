@@ -61,6 +61,8 @@ npm run build:win    # Windows
 npm run build:linux  # Linux
 ```
 
+The Linux packages take their file modes from the files on disk. `build:linux` sets `umask 022` so a restrictive umask (such as `0007`) does not produce a `.deb` whose app directory and desktop entry only root can read. `npm run build` does not set it; run `umask 022` first when building Linux packages that way.
+
 The Snap package is described by `snap/snapcraft.yaml` and built by the Snapcraft workflow on every release tag (and on pull requests that touch it); build it locally with `snapcraft pack`. It takes its version from `package.json`.
 
 Install a macOS build into `/Applications` with `make build install`. The install step quits a running Markdown Viewer and removes the previously installed app before copying the new one, so the new build replaces the old one rather than being copied inside its bundle.

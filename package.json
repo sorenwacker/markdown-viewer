@@ -19,7 +19,7 @@
     "prebuild:win": "npm run bundle:editor",
     "build:win": "electron-builder --win",
     "prebuild:linux": "npm run bundle:editor",
-    "build:linux": "electron-builder --linux"
+    "build:linux": "umask 022 && electron-builder --linux"
   },
   "build": {
     "appId": "com.markdown-viewer.app",
